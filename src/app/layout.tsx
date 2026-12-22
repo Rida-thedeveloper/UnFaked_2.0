@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${notoNaskhArabic.variable} dark`}
     >
-      <body className="min-h-screen bg-[#050505] text-[#F5F2F3] antialiased">
+      <body suppressHydrationWarning className="min-h-screen bg-[#050505] text-[#F5F2F3] antialiased">
         {children}
       </body>
     </html>

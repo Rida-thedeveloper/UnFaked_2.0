@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ScanSearch,
@@ -215,6 +216,7 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                 </div>
               </div>
             </div>
+
           </motion.div>
 
           {/* 02 — CORE AWARENESS: INTERACTIVE QUIZZES */}
@@ -412,6 +414,27 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
               </div>
             </div>
           </motion.div>
+
+          <Link
+            href="/quizzes"
+            className="animated-border-beam group block rounded-[22px] p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E34B5F]"
+          >
+            <span className="animated-border-beam-inner flex flex-col gap-5 rounded-[21px] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
+              <span className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#E34B5F]/50 bg-[#C51E3A]/25 text-[#F6C453] shadow-[0_0_26px_-10px_rgba(227,75,95,0.9)]">
+                  <HelpCircle className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.17em] text-[#F6C453]">UNFAKED LEARNING LAB · 5 QUIZ MODES</span>
+                  <span className="block text-lg font-bold text-[#F5F2F3] sm:text-xl">Ready to train your eye?</span>
+                  <span className="mt-1 block font-urdu text-sm text-[#E5C07B]" dir="rtl">اپنی نظر کو پرکھیں — ایک چیلنج منتخب کریں اور سیکھیں۔</span>
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C51E3A] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_24px_-12px_rgba(227,75,95,0.9)] transition-colors group-hover:bg-[#E34B5F]">
+                Start learning <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </span>
+          </Link>
 
           {/* 03 — CORE AWARENESS: AI VOICE ASSISTANT */}
           <motion.div
