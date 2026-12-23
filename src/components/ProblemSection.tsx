@@ -29,6 +29,7 @@ export function ProblemSection({ language }: ProblemSectionProps) {
   const [userPaused, setUserPaused] = useState(false);
   const [hasEnded, setHasEnded] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const autoMutedRef = useRef(false);
   const isPlaying = isInView && !userPaused && !hasEnded;
 
   useEffect(() => {
@@ -38,7 +39,8 @@ export function ProblemSection({ language }: ProblemSectionProps) {
     if (isInView && !userPaused && !hasEnded) {
       video.muted = isMuted;
       video.play().catch(() => {
-        // Fallback if browser blocks unmuted autoplay before user interaction
+        // Browser blocked unmuted autoplay before first gesture: play muted temporarily and unmute on first interaction
+        autoMutedRef.current = true;
         video.muted = true;
         setIsMuted(true);
         video.play().catch(() => {});
@@ -48,16 +50,48 @@ export function ProblemSection({ language }: ProblemSectionProps) {
     }
   }, [isInView, userPaused, hasEnded, isMuted]);
 
+  // Automatically restore sound on the user's first interaction anywhere if the browser forced a mute fallback
+  useEffect(() => {
+    const unlockAudio = () => {
+      if (!autoMutedRef.current) return;
+      autoMutedRef.current = false;
+      const video = videoRef.current;
+      if (video) {
+        video.muted = false;
+        if (!userPaused && !hasEnded && isInView) {
+          video.play().catch(() => {});
+        }
+      }
+      setIsMuted(false);
+    };
+
+    window.addEventListener("pointerdown", unlockAudio, { passive: true });
+    window.addEventListener("keydown", unlockAudio, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    };
+  }, [isInView, userPaused, hasEnded]);
+
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
+    if (autoMutedRef.current) {
+      autoMutedRef.current = false;
+      video.muted = false;
+      setIsMuted(false);
+      video.play().catch(() => {});
+      return;
+    }
     if (hasEnded) {
       setHasEnded(false);
       setUserPaused(false);
       video.currentTime = 0;
+      video.muted = isMuted;
       video.play().catch(() => {});
     } else if (userPaused) {
       setUserPaused(false);
+      video.muted = isMuted;
       video.play().catch(() => {});
     } else {
       setUserPaused(true);
@@ -68,6 +102,7 @@ export function ProblemSection({ language }: ProblemSectionProps) {
   const toggleMute = () => {
     const video = videoRef.current;
     if (!video) return;
+    autoMutedRef.current = false;
     const nextMuted = !isMuted;
     video.muted = nextMuted;
     setIsMuted(nextMuted);
@@ -77,14 +112,10 @@ export function ProblemSection({ language }: ProblemSectionProps) {
     <section
       id="problem"
       dir={t.dir}
-      className="relative py-24 lg:py-32 bg-[#080808]/65 border-t border-[#800F25]/25 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#080808]/65 border-t border-[#800F25]/25 overflow-hidden"
     >
       <div
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 20%, rgba(49, 13, 24, 0.45) 0%, transparent 55%)",
-        }}
+        className="problem-radial absolute inset-0 pointer-events-none opacity-40"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
@@ -122,13 +153,14 @@ export function ProblemSection({ language }: ProblemSectionProps) {
                 muted={isMuted}
                 playsInline
                 preload="metadata"
+                onClick={togglePlay}
                 onEnded={() => setHasEnded(true)}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover cursor-pointer"
               />
 
               {/* Subtle Top Controls */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#050505]/75 border border-[#800F25]/55 backdrop-blur-md font-mono text-[11px] text-[#F5F2F3]">
+              <div className="keep-dark absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#050505]/75 border border-[#800F25]/55 backdrop-blur-md font-mono text-[10px] sm:text-[11px] text-[#F5F2F3]">
                   <span
                     className={`w-2 h-2 rounded-full ${
                       isPlaying ? "bg-[#E34B5F] animate-pulse" : "bg-[#A49A9E]"
@@ -143,18 +175,18 @@ export function ProblemSection({ language }: ProblemSectionProps) {
                     : "PAUSED"}
                 </span>
 
-                <div className="flex items-center gap-2 pointer-events-auto">
+                <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
                   <motion.button
                     type="button"
                     whileTap={buttonTap}
                     onClick={toggleMute}
                     aria-label={isMuted ? "Unmute video" : "Mute video"}
-                    className="w-9 h-9 rounded-full bg-[#050505]/80 border border-[#800F25]/60 backdrop-blur-md flex items-center justify-center text-[#F5F2F3] hover:border-[#E34B5F] cursor-pointer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#050505]/80 border border-[#800F25]/60 backdrop-blur-md flex items-center justify-center text-[#F5F2F3] hover:border-[#E34B5F] cursor-pointer"
                   >
                     {isMuted ? (
-                      <VolumeX className="w-4 h-4" />
+                      <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     ) : (
-                      <Volume2 className="w-4 h-4 text-[#E34B5F]" />
+                      <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E34B5F]" />
                     )}
                   </motion.button>
 
@@ -163,12 +195,12 @@ export function ProblemSection({ language }: ProblemSectionProps) {
                     whileTap={buttonTap}
                     onClick={togglePlay}
                     aria-label={isPlaying ? "Pause video" : "Play video"}
-                    className="w-9 h-9 rounded-full bg-[#050505]/80 border border-[#800F25]/60 backdrop-blur-md flex items-center justify-center text-[#F5F2F3] hover:border-[#E34B5F] cursor-pointer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#050505]/80 border border-[#800F25]/60 backdrop-blur-md flex items-center justify-center text-[#F5F2F3] hover:border-[#E34B5F] cursor-pointer"
                   >
                     {isPlaying ? (
-                      <Pause className="w-4 h-4" />
+                      <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     ) : (
-                      <Play className="w-4 h-4 ml-0.5" />
+                      <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-0.5" />
                     )}
                   </motion.button>
                 </div>

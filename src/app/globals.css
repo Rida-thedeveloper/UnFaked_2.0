@@ -33,6 +33,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--pure-black);
   color: var(--silver-white);
+  overflow-x: hidden;
 }
 
 body {
@@ -209,6 +210,23 @@ body {
   );
 }
 
+.problem-radial {
+  background: radial-gradient(
+    circle at 80% 20%,
+    rgba(49, 13, 24, 0.45) 0%,
+    transparent 55%
+  );
+}
+
+.cta-radial {
+  background: radial-gradient(
+    ellipse 65% 60% at 50% 50%,
+    rgba(128, 15, 37, 0.25) 0%,
+    rgba(26, 8, 13, 0.14) 50%,
+    transparent 80%
+  );
+}
+
 .surface-glass {
   background: linear-gradient(
     180deg,
@@ -341,4 +359,354 @@ body {
     background: #ffffff !important;
     color: #111111 !important;
   }
+}
+
+/* ============================================================================
+   LIGHT MODE THEME (Warm Alabaster, Crimson & Bronze-Gold)
+   ============================================================================ */
+html.light,
+html.light body {
+  background-color: #FAF7F8 !important;
+  color: #14090C !important;
+}
+
+html.light .min-h-screen.bg-\[\#050505\] {
+  background-color: #FAF7F8 !important;
+  color: #14090C !important;
+}
+
+/* Section & Backdrop Surfaces */
+html.light .bg-\[\#050505\]\/60,
+html.light .bg-\[\#050505\]\/85,
+html.light .bg-\[\#050505\]\/70,
+html.light .bg-\[\#050505\]\/45,
+html.light .bg-\[\#050505\]\/50 {
+  background-color: rgba(250, 247, 248, 0.88) !important;
+}
+
+html.light footer.bg-\[\#050505\] {
+  background-color: #F4ECEF !important;
+}
+
+/* Inset Preview Panels & Nested Cards */
+html.light .bg-\[\#050505\]:not(.min-h-screen):not(footer) {
+  background-color: #F5ECEF !important;
+}
+
+html.light .bg-\[\#080808\]\/65 {
+  background-color: rgba(244, 236, 239, 0.72) !important;
+}
+
+html.light .bg-\[\#080808\]\/95 {
+  background-color: rgba(250, 247, 248, 0.97) !important;
+}
+
+html.light .bg-\[\#080808\] {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#0B0B0B\],
+html.light .bg-\[\#0D0D0D\],
+html.light .bg-\[\#0E0E0E\],
+html.light .bg-\[\#12100E\],
+html.light .bg-\[\#12070A\] {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#1A080D\],
+html.light .bg-\[\#1A080D\]\/85,
+html.light .bg-\[\#1A080D\]\/80,
+html.light .bg-\[\#1A080D\]\/70,
+html.light .bg-\[\#1A080D\]\/60,
+html.light .bg-\[\#1A080D\]\/55,
+html.light .bg-\[\#1A080D\]\/50,
+html.light .bg-\[\#1A080D\]\/45,
+html.light .bg-\[\#1A080D\]\/40 {
+  background-color: rgba(197, 30, 58, 0.08) !important;
+}
+
+html.light .bg-\[\#310D18\],
+html.light .bg-\[\#310D18\]\/85,
+html.light .bg-\[\#310D18\]\/75,
+html.light .bg-\[\#310D18\]\/70 {
+  background-color: rgba(197, 30, 58, 0.12) !important;
+}
+
+html.light .hover\:bg-\[\#310D18\]:hover,
+html.light .hover\:bg-\[\#310D18\]\/70:hover,
+html.light .hover\:bg-\[\#1A080D\]\/70:hover,
+html.light .hover\:bg-white\/\[0\.02\]:hover {
+  background-color: rgba(197, 30, 58, 0.14) !important;
+}
+
+/* Navbar Scrolled & Modal Backdrop */
+html.light .navbar-scrolled {
+  background-color: rgba(250, 247, 248, 0.92) !important;
+  border-bottom-color: rgba(128, 15, 37, 0.16) !important;
+  box-shadow: 0 10px 30px -18px rgba(49, 13, 24, 0.16) !important;
+}
+
+html.light .modal-backdrop {
+  background-color: rgba(20, 9, 12, 0.45) !important;
+}
+
+/* Radial Ambient Washes in Light Mode */
+html.light .bg-crimson-radial {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    rgba(197, 30, 58, 0.08) 0%,
+    rgba(197, 30, 58, 0.03) 45%,
+    transparent 75%
+  );
+}
+
+html.light .problem-radial {
+  background: radial-gradient(
+    circle at 80% 20%,
+    rgba(197, 30, 58, 0.09) 0%,
+    transparent 55%
+  );
+}
+
+html.light .cta-radial {
+  background: radial-gradient(
+    ellipse 65% 60% at 50% 50%,
+    rgba(197, 30, 58, 0.08) 0%,
+    rgba(197, 30, 58, 0.03) 50%,
+    transparent 80%
+  );
+}
+
+html.light .ambient-glow-1,
+html.light .ambient-glow-2,
+html.light .ambient-glow-3 {
+  opacity: 0.45;
+}
+
+/* Glass & Card Surfaces */
+html.light .surface-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(250, 245, 247, 0.96) 100%
+  ) !important;
+  border: 1px solid rgba(128, 15, 37, 0.18) !important;
+  box-shadow:
+    0 20px 50px -24px rgba(49, 13, 24, 0.16),
+    0 0 32px -18px rgba(197, 30, 58, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .surface-card {
+  background: linear-gradient(
+    165deg,
+    #FFFFFF 0%,
+    #FBF7F8 100%
+  ) !important;
+  border: 1px solid rgba(128, 15, 37, 0.15) !important;
+  box-shadow:
+    0 14px 36px -22px rgba(49, 13, 24, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html.light .surface-card:hover {
+  border-color: rgba(197, 30, 58, 0.42) !important;
+  box-shadow:
+    0 20px 44px -22px rgba(128, 15, 37, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+html.light .animated-border-beam {
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(128, 15, 37, 0.16) 0deg,
+    rgba(128, 15, 37, 0.16) 265deg,
+    rgba(197, 30, 58, 0.85) 315deg,
+    rgba(142, 91, 0, 0.55) 335deg,
+    rgba(128, 15, 37, 0.16) 360deg
+  );
+  box-shadow: 0 24px 60px -28px rgba(49, 13, 24, 0.22) !important;
+}
+
+html.light .animated-border-beam-inner {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF5F7 100%) !important;
+}
+
+/* Text & Hover Text Colors in Light Mode */
+html.light .text-\[\#F5F2F3\],
+html.light .text-\[\#F5F2F3\]\/95,
+html.light .text-\[\#F5F2F3\]\/90,
+html.light .text-\[\#F5F2F3\]\/85,
+html.light .text-\[\#F5F2F3\]\/80,
+html.light .hover\:text-\[\#F5F2F3\]:hover,
+html.light .hover\:text-white:hover {
+  color: #14090C !important;
+}
+
+/* Primary Crimson Buttons in Light Mode */
+html.light .bg-\[\#C51E3A\] {
+  background-color: #C51E3A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 24px -10px rgba(158, 19, 44, 0.45) !important;
+}
+
+html.light .bg-\[\#C51E3A\]:hover,
+html.light .hover\:bg-\[\#E34B5F\]:hover {
+  background-color: #9E132C !important;
+  color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#C51E3A\] .text-\[\#F5F2F3\],
+html.light .bg-\[\#C51E3A\] span,
+html.light .bg-\[\#C51E3A\] svg {
+  color: #FFFFFF !important;
+}
+
+html.light .text-\[\#A49A9E\],
+html.light .text-\[\#A49A9E\]\/80,
+html.light .text-\[\#766D71\] {
+  color: #5C4D52 !important;
+}
+
+html.light .text-\[\#E34B5F\],
+html.light .hover\:text-\[\#E34B5F\]:hover {
+  color: #B31632 !important;
+}
+
+html.light .text-\[\#E5C07B\],
+html.light .text-\[\#E5C07B\]\/90,
+html.light .text-\[\#E5C07B\]\/85,
+html.light .text-\[\#E5C07B\]\/80 {
+  color: #8E5B00 !important;
+}
+
+/* QuizHub Semantic Option & Feedback States */
+.quiz-choice {
+  border-color: rgba(128, 15, 37, 0.45);
+  background-color: rgba(5, 5, 5, 0.75);
+}
+.quiz-choice:hover:not(:disabled) {
+  border-color: rgba(227, 75, 95, 0.65);
+  background-color: rgba(26, 8, 13, 0.7);
+}
+.quiz-choice-selected {
+  border-color: #E34B5F;
+  background-color: rgba(49, 13, 24, 0.65);
+  box-shadow: 0 0 22px -12px rgba(227, 75, 95, 0.9);
+}
+.quiz-choice-correct {
+  border-color: rgba(16, 185, 129, 0.65);
+  background-color: rgba(2, 44, 34, 0.3);
+}
+.quiz-choice-wrong {
+  border-color: rgba(227, 75, 95, 0.7);
+  background-color: rgba(49, 13, 24, 0.7);
+}
+.quiz-feedback-correct {
+  border-color: rgba(16, 185, 129, 0.35);
+  background-color: rgba(2, 44, 34, 0.25);
+}
+.quiz-feedback-wrong {
+  border-color: rgba(227, 75, 95, 0.45);
+  background-color: rgba(49, 13, 24, 0.55);
+}
+
+html.light .quiz-choice {
+  border-color: rgba(128, 15, 37, 0.2);
+  background-color: #FFFFFF;
+}
+html.light .quiz-choice:hover:not(:disabled) {
+  border-color: rgba(197, 30, 58, 0.5);
+  background-color: #FFF5F7;
+}
+html.light .quiz-choice-selected {
+  border-color: #C51E3A;
+  background-color: #FFF0F3;
+  box-shadow: 0 10px 24px -14px rgba(197, 30, 58, 0.35);
+}
+html.light .quiz-choice-correct {
+  border-color: rgba(5, 150, 105, 0.55);
+  background-color: #ECFDF5;
+}
+html.light .quiz-choice-wrong {
+  border-color: rgba(197, 30, 58, 0.55);
+  background-color: #FFF1F3;
+}
+html.light .quiz-feedback-correct {
+  border-color: rgba(5, 150, 105, 0.35);
+  background-color: #ECFDF5;
+}
+html.light .quiz-feedback-wrong {
+  border-color: rgba(197, 30, 58, 0.35);
+  background-color: #FFF1F3;
+}
+
+/* Semantic Quiz Feedback in Light Mode */
+html.light .bg-emerald-950\/35 {
+  background-color: #ECFDF5 !important;
+}
+html.light .border-emerald-500\/45 {
+  border-color: rgba(5, 150, 105, 0.35) !important;
+}
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+html.light .border-amber-400\/70 {
+  border-color: rgba(180, 83, 9, 0.65) !important;
+}
+
+/* Hairline Borders */
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(20, 9, 12, 0.1) !important;
+}
+
+/* Logo Ink, Prism & Facet in Light Mode */
+html.light .logo-ink {
+  color: #14090C !important;
+}
+html.light .logo-prism {
+  stroke: #14090C !important;
+}
+html.light .logo-facet {
+  fill-opacity: 0.16 !important;
+}
+
+/* Ambient Grid & Scrollbar in Light Mode */
+html.light .ambient-grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(197, 30, 58, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 30, 58, 0.055) 1px, transparent 1px);
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #F3ECEF;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #D2B8C0;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #9E132C;
+}
+
+/* Keep WhatsApp Device Mockup & Video Player HUD authentically dark in both themes */
+html.light .keep-dark .bg-\[\#050505\]\/75 {
+  background-color: rgba(5, 5, 5, 0.78) !important;
+}
+html.light .keep-dark .bg-\[\#050505\]\/80 {
+  background-color: rgba(5, 5, 5, 0.84) !important;
+}
+html.light .keep-dark .text-\[\#F5F2F3\] {
+  color: #F5F2F3 !important;
+}
+html.light .keep-dark .text-\[\#E34B5F\] {
+  color: #E34B5F !important;
+}
+html.light .keep-dark .text-\[\#E9EDEF\],
+html.light .keep-dark .text-\[\#D1D7DB\] {
+  color: #E9EDEF !important;
+}
+html.light .keep-dark .text-\[\#8696A0\] {
+  color: #8696A0 !important;
 }

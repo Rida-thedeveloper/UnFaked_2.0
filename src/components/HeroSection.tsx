@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ScanLine, ArrowRight, Eye } from "lucide-react";
 import { translations, type SiteLanguage } from "@/lib/translations";
 import { springSmooth, springSnappy, buttonTap } from "@/lib/motion";
@@ -46,10 +46,6 @@ const heroHeadlines = [
 export function HeroSection({ language }: HeroSectionProps) {
   const t = translations[language];
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayedCount, setDisplayedCount] = useState(
-    heroHeadlines[0].text.length
-  );
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const currentPhrase = heroHeadlines[phraseIndex];
 
@@ -59,49 +55,23 @@ export function HeroSection({ language }: HeroSectionProps) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
-    const fullLength = currentPhrase.text.length;
+    const timer = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % heroHeadlines.length);
+    }, 3600);
 
-    // Pause when fully typed before starting deletion
-    if (!isDeleting && displayedCount === fullLength) {
-      const holdTimer = setTimeout(() => setIsDeleting(true), 2200);
-      return () => clearTimeout(holdTimer);
-    }
-
-    // Move to next language once deleted
-    if (isDeleting && displayedCount === 0) {
-      const nextTimer = setTimeout(() => {
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % heroHeadlines.length);
-      }, 220);
-      return () => clearTimeout(nextTimer);
-    }
-
-    const speed = isDeleting ? 24 : 46;
-    const stepTimer = setTimeout(() => {
-      setDisplayedCount((prev) => prev + (isDeleting ? -1 : 1));
-    }, speed);
-
-    return () => clearTimeout(stepTimer);
-  }, [displayedCount, isDeleting, currentPhrase.text.length]);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const visibleText = currentPhrase.text.slice(0, displayedCount);
-
   return (
     <section
       id="home"
-      className="relative min-h-[88vh] flex items-center pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-transparent"
+      className="relative min-h-[84vh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-transparent"
     >
       <div className="absolute inset-0 bg-crimson-radial pointer-events-none" />
-      <div
-        className="absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full blur-[140px] opacity-25 pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, #800F25 0%, transparent 70%)",
-        }}
-      />
 
       <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 w-full">
         <div
@@ -109,21 +79,9 @@ export function HeroSection({ language }: HeroSectionProps) {
           className="flex flex-col items-center text-center space-y-7"
         >
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-[#800F25]/50 bg-[#1A080D]/70"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#E34B5F] animate-pulse" />
-            <span className="text-xs font-medium tracking-wide text-[#F5F2F3]">
-              {t.hero.badge}
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08 }}
+            transition={{ duration: 0.6 }}
             className="space-y-4 w-full"
           >
             {/* Active Language Indicator */}
@@ -131,22 +89,25 @@ export function HeroSection({ language }: HeroSectionProps) {
               {currentPhrase.lang}
             </div>
 
-            {/* Multilingual Typing Headline with fixed min-height to prevent layout shift */}
-            <div className="min-h-[115px] sm:min-h-[145px] lg:min-h-[155px] flex items-center justify-center px-2">
-              <h1
-                dir={currentPhrase.rtl ? "rtl" : "ltr"}
-                className={`${
-                  currentPhrase.rtl
-                    ? "font-urdu text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.45]"
-                    : "font-display text-4xl sm:text-6xl lg:text-[66px] font-bold tracking-[-0.03em] leading-[1.05]"
-                } text-[#F5F2F3]`}
-              >
-                <span>{visibleText}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-[3px] h-[0.9em] align-middle bg-[#E34B5F] mx-1.5 animate-pulse"
-                />
-              </h1>
+            {/* Multilingual Cross-Fade Headline */}
+            <div className="min-h-[100px] sm:min-h-[145px] lg:min-h-[155px] flex items-center justify-center px-1 sm:px-2">
+              <AnimatePresence mode="wait">
+                <motion.h1
+                  key={currentPhrase.lang}
+                  dir={currentPhrase.rtl ? "rtl" : "ltr"}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className={`${
+                    currentPhrase.rtl
+                      ? "font-urdu text-[26px] sm:text-5xl lg:text-[56px] font-bold leading-[1.45]"
+                      : "font-display text-[30px] sm:text-6xl lg:text-[66px] font-bold tracking-[-0.03em] leading-[1.08]"
+                  } text-[#F5F2F3]`}
+                >
+                  {currentPhrase.text}
+                </motion.h1>
+              </AnimatePresence>
             </div>
 
             <p className="font-display text-xl sm:text-2xl lg:text-3xl font-medium text-[#E34B5F]">
@@ -174,7 +135,7 @@ export function HeroSection({ language }: HeroSectionProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...springSmooth, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-1"
+            className="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-1"
           >
             <motion.button
               type="button"
@@ -182,7 +143,7 @@ export function HeroSection({ language }: HeroSectionProps) {
               whileTap={buttonTap}
               transition={springSnappy}
               onClick={() => scrollTo("#platform")}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[11px] bg-[#C51E3A] hover:bg-[#E34B5F] text-sm sm:text-base font-semibold text-[#F5F2F3] transition-colors shadow-[0_0_30px_-6px_rgba(197,30,58,0.7)] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-[11px] bg-[#C51E3A] hover:bg-[#E34B5F] text-sm sm:text-base font-semibold text-[#F5F2F3] transition-colors shadow-[0_0_30px_-6px_rgba(197,30,58,0.7)] cursor-pointer"
             >
               <span>{t.hero.ctaPrimary}</span>
               <ArrowRight className="w-4 h-4" />
@@ -193,8 +154,8 @@ export function HeroSection({ language }: HeroSectionProps) {
               whileHover={{ scale: 1.02 }}
               whileTap={buttonTap}
               transition={springSnappy}
-              onClick={() => scrollTo("#assistant")}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[11px] border border-[#800F25]/60 bg-[#1A080D]/60 hover:bg-[#310D18]/70 hover:border-[#E34B5F]/70 text-sm sm:text-base font-semibold text-[#F5F2F3] transition-colors cursor-pointer"
+              onClick={() => scrollTo("#how-it-works")}
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-[11px] border border-[#800F25]/60 bg-[#1A080D]/60 hover:bg-[#310D18]/70 hover:border-[#E34B5F]/70 text-sm sm:text-base font-semibold text-[#F5F2F3] transition-colors cursor-pointer"
             >
               <ScanLine className="w-4 h-4 text-[#E34B5F]" />
               <span>{t.hero.ctaSecondary}</span>

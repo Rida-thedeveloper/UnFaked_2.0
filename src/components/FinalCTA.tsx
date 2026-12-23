@@ -16,14 +16,10 @@ export function FinalCTA({ language, onOpenGetStarted }: FinalCTAProps) {
   return (
     <section
       dir={t.dir}
-      className="relative py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25 overflow-hidden"
     >
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 60% at 50% 50%, rgba(128, 15, 37, 0.25) 0%, rgba(26, 8, 13, 0.14) 50%, transparent 80%)",
-        }}
+        className="cta-radial absolute inset-0 pointer-events-none"
       />
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">

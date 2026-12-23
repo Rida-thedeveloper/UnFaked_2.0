@@ -88,7 +88,7 @@ export function PakistaniCyberLaws({ language }: PakistaniCyberLawsProps) {
     <section
       id="cyber-laws"
       dir={isUr ? "rtl" : "ltr"}
-      className="relative py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Header */}

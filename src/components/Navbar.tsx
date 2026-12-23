@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { UnFakedLogo } from "./UnFakedLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { translations, type SiteLanguage } from "@/lib/translations";
 import { springSnappy, buttonTap } from "@/lib/motion";
@@ -49,11 +50,11 @@ export function Navbar({
     <header
       className={`no-print fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#050505]/85 backdrop-blur-xl border-b border-[#800F25]/35 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)]"
+          ? "navbar-scrolled bg-[#050505]/85 backdrop-blur-xl border-b border-[#800F25]/35 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         <a
           href="#home"
           onClick={(e) => {
@@ -96,6 +97,7 @@ export function Navbar({
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
+          <ThemeToggle />
           <motion.button
             type="button"
             whileHover={{ scale: 1.02 }}
@@ -109,15 +111,18 @@ export function Navbar({
           </motion.button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          className="lg:hidden p-2.5 rounded-[10px] border border-[#800F25]/40 bg-[#1A080D]/60 text-[#F5F2F3] cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className="p-2 rounded-[10px] border border-[#800F25]/40 bg-[#1A080D]/60 text-[#F5F2F3] cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Scroll Progress Hairline */}
@@ -164,6 +169,7 @@ export function Navbar({
               </div>
 
               <div className="pt-4 border-t border-[#800F25]/30 flex items-center justify-between gap-3">
+                <ThemeToggle />
                 <button
                   type="button"
                   onClick={() => {

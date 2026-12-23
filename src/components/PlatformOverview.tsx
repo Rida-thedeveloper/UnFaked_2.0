@@ -13,7 +13,6 @@ import {
   Video,
   HelpCircle,
   Subtitles,
-  RotateCcw,
 } from "lucide-react";
 import { translations, type SiteLanguage } from "@/lib/translations";
 import { springSnappy, buttonTap } from "@/lib/motion";
@@ -23,71 +22,41 @@ interface PlatformOverviewProps {
   language: SiteLanguage;
 }
 
-const spotQuizRounds = [
-  {
-    id: "round-1",
-    questionUr: "بتائیں ان میں سے کون سی تصویر اے آئی / ڈیپ فیک (Deepfake) ہے؟",
-    questionEn: "Spot the Deepfake: Which side is the AI-manipulated deepfake?",
-    options: [
-      {
-        id: "A",
-        labelUr: "تصویر A (بائیں)",
-        labelEn: "Image A (Left)",
-        src: "/images/quiz-deepfake-compare.jpg",
-        crop: "left" as const,
-        isDeepfake: true,
-      },
-      {
-        id: "B",
-        labelUr: "تصویر B (دائیں)",
-        labelEn: "Image B (Right)",
-        src: "/images/quiz-deepfake-compare.jpg",
-        crop: "right" as const,
-        isDeepfake: false,
-      },
-    ],
-    explanationUr:
-      "درست! تصویر A (بائیں) ایک معروف ڈیپ فیک ویڈیو فریم ہے جس میں چہرے اور گردن کے رنگ میں واضح فرق اور غیر فطری دھندلا پن ہے، جبکہ تصویر B (دائیں) اصل ویڈیو ہے۔",
-    explanationEn:
-      "Image A (Left) is the AI deepfake frame—notice the skin-tone mismatch between face and neck, blurred facial edges, and unnatural collar blending compared to the real frame on the right.",
-  },
-  {
-    id: "round-2",
-    questionUr: "ان میں سے کون سا میڈیا فارورڈ جعلی / ترمیم شدہ (Manipulated) ہے؟",
-    questionEn: "Spot the Difference: Which media shows altered digital cues?",
-    options: [
-      {
-        id: "A",
-        labelUr: "اسکرین شاٹ A",
-        labelEn: "Screenshot A",
-        src: "/images/problem-edited-image.jpg",
-        crop: "full" as const,
-        isDeepfake: true,
-      },
-      {
-        id: "B",
-        labelUr: "کلپ B",
-        labelEn: "Clip B",
-        src: "/images/problem-video-speaker.jpg",
-        crop: "full" as const,
-        isDeepfake: false,
-      },
-    ],
-    explanationUr:
-      "اسکرین شاٹ A میں پکسلز کی دھندلاہٹ اور ترمیم شدہ ادائیگی کی لائن موجود ہے — ہمیشہ اپنی آفیشل بینک یا ایزی پیسہ ایپ سے تصدیق کریں۔",
-    explanationEn:
-      "Screenshot A shows altered pixel distortion on a payment receipt—always verify balances directly inside your official banking app.",
-  },
-];
+const spotQuizRound = {
+  id: "round-1",
+  questionUr: "بتائیں ان میں سے کون سی تصویر اے آئی / ڈیپ فیک (Deepfake) ہے؟",
+  questionEn: "Spot the Deepfake: Which side is the AI-manipulated deepfake?",
+  options: [
+    {
+      id: "A",
+      labelUr: "تصویر A (بائیں)",
+      labelEn: "Image A (Left)",
+      src: "/images/quiz-deepfake-compare.jpg",
+      crop: "left" as const,
+      isDeepfake: true,
+    },
+    {
+      id: "B",
+      labelUr: "تصویر B (دائیں)",
+      labelEn: "Image B (Right)",
+      src: "/images/quiz-deepfake-compare.jpg",
+      crop: "right" as const,
+      isDeepfake: false,
+    },
+  ],
+  explanationUr:
+    "درست! تصویر A (بائیں) ایک معروف ڈیپ فیک ویڈیو فریم ہے جس میں چہرے اور گردن کے رنگ میں واضح فرق اور غیر فطری دھندلا پن ہے، جبکہ تصویر B (دائیں) اصل ویڈیو ہے۔",
+  explanationEn:
+    "Image A (Left) is the AI deepfake frame—notice the skin-tone mismatch between face and neck, blurred facial edges, and unnatural collar blending compared to the real frame on the right.",
+};
 
 export function PlatformOverview({ language }: PlatformOverviewProps) {
   const t = translations[language];
   const isUr = language === "ur";
   const isMix = language === "ur-en";
-  const [quizIdx, setQuizIdx] = useState(0);
   const [pickedOption, setPickedOption] = useState<string | null>(null);
 
-  const activeQuiz = spotQuizRounds[quizIdx];
+  const activeQuiz = spotQuizRound;
   const pickedItem = activeQuiz.options.find((o) => o.id === pickedOption);
 
   const scrollTo = (id: string) => {
@@ -98,7 +67,7 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
     <section
       id="platform"
       dir={t.dir}
-      className="relative py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#050505]/60 border-t border-[#800F25]/25"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
@@ -182,12 +151,12 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-[16px] bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
+              <div className="rounded-xl bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#800F25]/25 pb-3">
                   <div className="flex items-center gap-2.5">
                     <Video className="w-4 h-4 text-[#E34B5F]" />
                     <span className="font-mono text-xs text-[#F5F2F3]">
-                      CORE PILLAR // AI AVATAR VIDEOS
+                      AI AVATAR VIDEOS
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-[#E34B5F]">
@@ -206,7 +175,7 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                     )
                   )}
                 </div>
-                <div className="rounded-xl bg-[#080808] border border-white/5 p-3.5 flex items-center gap-3 text-xs text-[#A49A9E]">
+                <div className="pt-2 border-t border-[#800F25]/20 flex items-center gap-3 text-xs text-[#A49A9E]">
                   <Subtitles className="w-4 h-4 text-[#E34B5F] shrink-0" />
                   <span>
                     {isUr
@@ -267,36 +236,31 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                 ))}
               </ul>
 
-              <button
-                type="button"
-                onClick={() => scrollTo("#assistant")}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#E34B5F] hover:text-[#F5F2F3] transition-colors cursor-pointer"
+              <Link
+                href="/quizzes"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#E34B5F] hover:text-[#F5F2F3] transition-colors"
               >
-                <span>{isUr ? "واٹس ایپ مثالیں دیکھیں" : "See Practice Examples"}</span>
+                <span>{isUr ? "کوئز لیب کھولیں" : "Open Learning Lab"}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
 
             <div className="lg:col-span-6 lg:order-1">
-              <div className="rounded-[16px] bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
+              <div className="rounded-xl bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#800F25]/25 pb-3">
                   <div className="flex items-center gap-2.5">
                     <HelpCircle className="w-4 h-4 text-[#E34B5F]" />
                     <span className="font-mono text-xs text-[#F5F2F3]">
-                      SPOT THE DEEPFAKE // QUIZ {quizIdx + 1}/{spotQuizRounds.length}
+                      SPOT THE DEEPFAKE
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPickedOption(null);
-                      setQuizIdx((prev) => (prev + 1) % spotQuizRounds.length);
-                    }}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-[#E34B5F] hover:text-[#F5F2F3] cursor-pointer"
+                  <Link
+                    href="/quizzes"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] text-[#E34B5F] hover:text-[#F5F2F3]"
                   >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>NEXT</span>
-                  </button>
+                    <span>MORE QUIZZES</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
                 </div>
 
                 {/* Urdu + English Quiz Prompt */}
@@ -330,23 +294,15 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                         }`}
                       >
                         <div className="relative aspect-[4/3] overflow-hidden bg-[#050505]">
-                          {opt.crop === "full" ? (
-                            <img
-                              src={opt.src}
-                              alt={opt.labelEn}
-                              className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                          ) : (
-                            <img
-                              src={opt.src}
-                              alt={opt.labelEn}
-                              className={`h-full w-[202%] max-w-none object-cover object-top transition-transform duration-300 ${
-                                opt.crop === "right"
-                                  ? "-translate-x-1/2"
-                                  : "translate-x-0"
-                              }`}
-                            />
-                          )}
+                          <img
+                            src={opt.src}
+                            alt={opt.labelEn}
+                            className={`h-full w-[202%] max-w-none object-cover object-top transition-transform duration-300 ${
+                              opt.crop === "right"
+                                ? "-translate-x-1/2"
+                                : "translate-x-0"
+                            }`}
+                          />
                           {showState && (
                             <span
                               className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
@@ -359,7 +315,7 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                             </span>
                           )}
                         </div>
-                        <div className="px-3 py-2 flex items-center justify-between text-xs">
+                        <div className="px-2.5 py-2 sm:px-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[11px] sm:text-xs">
                           <span className="font-semibold text-[#F5F2F3]">
                             {opt.labelEn}
                           </span>
@@ -417,20 +373,20 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
 
           <Link
             href="/quizzes"
-            className="animated-border-beam group block rounded-[22px] p-[1px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E34B5F]"
+            className="surface-glass group block rounded-[20px] p-5 sm:px-7 sm:py-6 transition-colors hover:border-[#E34B5F]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E34B5F]"
           >
-            <span className="animated-border-beam-inner flex flex-col gap-5 rounded-[21px] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-6">
+            <span className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <span className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#E34B5F]/50 bg-[#C51E3A]/25 text-[#F6C453] shadow-[0_0_26px_-10px_rgba(227,75,95,0.9)]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#E34B5F]/50 bg-[#C51E3A]/20 text-[#E5C07B]">
                   <HelpCircle className="h-6 w-6" />
                 </span>
                 <span>
-                  <span className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.17em] text-[#F6C453]">UNFAKED LEARNING LAB · 5 QUIZ MODES</span>
+                  <span className="mb-1 block font-mono text-[10px] font-semibold tracking-[0.17em] text-[#E5C07B]">UNFAKED LEARNING LAB · 5 QUIZ MODES</span>
                   <span className="block text-lg font-bold text-[#F5F2F3] sm:text-xl">Ready to train your eye?</span>
                   <span className="mt-1 block font-urdu text-sm text-[#E5C07B]" dir="rtl">اپنی نظر کو پرکھیں — ایک چیلنج منتخب کریں اور سیکھیں۔</span>
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C51E3A] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_24px_-12px_rgba(227,75,95,0.9)] transition-colors group-hover:bg-[#E34B5F]">
+              <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C51E3A] px-5 py-3 text-sm font-bold text-white transition-colors group-hover:bg-[#E34B5F]">
                 Start learning <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </span>
@@ -556,23 +512,23 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
 
               <button
                 type="button"
-                onClick={() => scrollTo("#cyber-laws")}
+                onClick={() => scrollTo("#how-it-works")}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#E34B5F] hover:text-[#F5F2F3] transition-colors cursor-pointer"
               >
                 <span>
-                  {isUr ? "قانونی اور رپورٹنگ گائیڈ دیکھیں" : "View Cyber Laws & Reporting"}
+                  {isUr ? "مکمل طریقہ کار دیکھیں" : "See How It Works"}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-[16px] bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
+              <div className="rounded-xl bg-[#050505] border border-[#800F25]/40 p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#800F25]/25 pb-3">
                   <div className="flex items-center gap-2.5">
                     <ScanSearch className="w-4 h-4 text-[#E34B5F]" />
                     <span className="font-mono text-xs text-[#F5F2F3]">
-                      SUPPORTING TOOL // DETECT &amp; PDF
+                      DETECTION &amp; PDF REPORTS
                     </span>
                   </div>
                   <span className="font-mono text-[10px] text-[#A49A9E]">
@@ -580,11 +536,13 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-[#1A080D]/45 border border-[#800F25]/35 p-4 space-y-2">
-                    <ImageIcon className="w-5 h-5 text-[#E34B5F]" />
-                    <div className="text-sm font-semibold text-[#F5F2F3]">
-                      {isUr ? "تصویر کی جانچ" : "Image Detection"}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                  <div className="space-y-1.5 border-l-2 border-[#E34B5F]/60 pl-3.5">
+                    <div className="flex items-center gap-2">
+                      <ImageIcon className="w-4 h-4 text-[#E34B5F]" />
+                      <span className="text-sm font-semibold text-[#F5F2F3]">
+                        {isUr ? "تصویر کی جانچ" : "Image Detection"}
+                      </span>
                     </div>
                     <p className="text-xs text-[#A49A9E]">
                       {isUr
@@ -592,10 +550,12 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                         : "Edge blending, lighting symmetry & EXIF cues."}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-[#1A080D]/45 border border-[#800F25]/35 p-4 space-y-2">
-                    <FileVideo className="w-5 h-5 text-[#E34B5F]" />
-                    <div className="text-sm font-semibold text-[#F5F2F3]">
-                      {isUr ? "ویڈیو کی جانچ" : "Video Detection"}
+                  <div className="space-y-1.5 border-l-2 border-[#E34B5F]/60 pl-3.5">
+                    <div className="flex items-center gap-2">
+                      <FileVideo className="w-4 h-4 text-[#E34B5F]" />
+                      <span className="text-sm font-semibold text-[#F5F2F3]">
+                        {isUr ? "ویڈیو کی جانچ" : "Video Detection"}
+                      </span>
                     </div>
                     <p className="text-xs text-[#A49A9E]">
                       {isUr
