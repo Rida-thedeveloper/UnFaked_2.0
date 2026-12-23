@@ -170,7 +170,7 @@ export function WhatsAppAssistant({ language }: WhatsAppAssistantProps) {
                       onClick={() => setActiveId(sc.id)}
                       className={`relative px-4 py-2.5 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer border ${
                         isSelected
-                          ? "border-[#E34B5F] text-[#F5F2F3] shadow-[0_0_22px_-6px_rgba(197,30,58,0.7)]"
+                          ? "border-[#E34B5F] text-white shadow-[0_0_22px_-6px_rgba(197,30,58,0.7)]"
                           : "bg-[#080808] border-[#800F25]/45 text-[#A49A9E] hover:text-[#F5F2F3] hover:border-[#E34B5F]/60"
                       }`}
                     >
@@ -211,7 +211,7 @@ export function WhatsAppAssistant({ language }: WhatsAppAssistantProps) {
           >
             <div
               dir="ltr"
-              className="w-full max-w-[390px] rounded-[36px] p-3 bg-[#111B21] border border-[#2A3942] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)]"
+              className="keep-dark w-full max-w-[360px] sm:max-w-[390px] rounded-[30px] sm:rounded-[36px] p-2.5 sm:p-3 bg-[#111B21] border border-[#2A3942] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]"
             >
               <div className="rounded-[28px] bg-[#0B141A] border border-white/10 overflow-hidden flex flex-col">
                 {/* Phone Status Bar */}

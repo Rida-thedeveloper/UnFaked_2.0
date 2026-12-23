@@ -19,10 +19,10 @@ export const translations = {
       subheadline: "Uncover the Truth Behind Digital Deception.",
       description:
         "Build digital resilience in your own language through AI avatar lessons, interactive quizzes, and the UnFaked Assistant—backed by WhatsApp safety guidance, Pakistani cyber laws, and image & video verification.",
-      ctaPrimary: "Explore Awareness Hub",
+      ctaPrimary: "Explore Platform",
       ctaSecondary: "See How UnFaked Works",
       tagline: "See Beyond the Fake. Discover the Truth.",
-      meta1: "6 Core Modules",
+      meta1: "6 Target Languages",
       meta2: "Interactive Prototype Preview",
     },
     problem: {
@@ -58,7 +58,7 @@ export const translations = {
       eyebrow: "PLATFORM ARCHITECTURE",
       heading: "Awareness First. Protection All Around.",
       description:
-        "UnFaked puts multilingual digital awareness at the center—combining AI avatar videos, interactive quizzes, and an AI voice assistant, supported by a WhatsApp bot, Pakistani cyber laws, and image & video detection with PDF reporting.",
+        "UnFaked puts multilingual digital awareness at the center—combining AI avatar videos, interactive quizzes, and the UnFaked Assistant, supported by a WhatsApp bot, Pakistani cyber laws, and image & video detection with PDF reporting.",
       detectTitle: "Image & Video Deepfake Detection + PDF Reports",
       detectDesc:
         "Inspect suspicious images or videos for visual anomalies, frame inconsistencies, and metadata cues—and export a structured PDF demonstration report.",

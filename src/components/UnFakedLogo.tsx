@@ -52,11 +52,13 @@ export function UnFakedLogo({
         strokeWidth="1.6"
         strokeLinejoin="round"
         strokeOpacity="0.9"
+        className="logo-prism"
       />
       <path
         d="M18 7L28 13.5L18 18L8 13.5L18 7Z"
         fill="#800F25"
         fillOpacity="0.42"
+        className="logo-facet"
       />
       <line
         x1="6"
@@ -83,7 +85,7 @@ export function UnFakedLogo({
         <span
           className={`font-display font-bold uppercase leading-none ${textSize}`}
         >
-          <span className="text-[#F5F2F3]">UN</span>
+          <span className="logo-ink text-[#F5F2F3]">UN</span>
           <span className="text-[#C51E3A]">FAKED</span>
           <span className="text-[#E34B5F]">.</span>
         </span>

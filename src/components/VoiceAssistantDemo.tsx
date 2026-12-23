@@ -142,21 +142,15 @@ export function VoiceAssistantDemo() {
   };
 
   return (
-    <div
-      className="rounded-[18px] p-4 sm:p-5 space-y-3.5 border border-amber-400/35 shadow-[0_24px_60px_-24px_rgba(245,158,11,0.22)]"
-      style={{
-        background:
-          "linear-gradient(165deg, rgba(45, 24, 10, 0.42) 0%, rgba(12, 10, 9, 0.96) 65%)",
-      }}
-    >
+    <div className="rounded-[18px] bg-[#080808] p-4 sm:p-5 space-y-3.5 border border-[#800F25]/40">
       {/* Header + Animated Signal Bars */}
-      <div className="flex items-center justify-between border-b border-amber-400/20 pb-3 gap-3">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3 gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="relative w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/60 flex items-center justify-center text-amber-300">
+          <div className="relative w-7 h-7 rounded-full bg-[#310D18] border border-[#E34B5F]/55 flex items-center justify-center text-[#E34B5F]">
             <Bot className="w-3.5 h-3.5" />
             {isThinking && (
               <motion.span
-                className="absolute inset-0 rounded-full border border-amber-300"
+                className="absolute inset-0 rounded-full border border-[#E34B5F]"
                 animate={{ scale: [1, 1.55], opacity: [0.8, 0] }}
                 transition={{ duration: 0.9, repeat: Infinity }}
               />
@@ -172,7 +166,7 @@ export function VoiceAssistantDemo() {
           {[40, 85, 55, 100, 65, 45].map((h, i) => (
             <motion.span
               key={i}
-              className="w-[3px] rounded-full bg-amber-400"
+              className="w-[3px] rounded-full bg-[#E34B5F]"
               animate={
                 isThinking
                   ? { height: ["25%", `${h}%`, "30%"] }
@@ -197,7 +191,7 @@ export function VoiceAssistantDemo() {
             whileTap={buttonTap}
             transition={springSnappy}
             onClick={() => handleSend(p.query)}
-            className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-[11px] text-amber-100 transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#1A080D]/70 hover:bg-[#310D18] border border-[#800F25]/45 text-[11px] text-[#F5F2F3] transition-colors cursor-pointer"
           >
             {p.label}
           </motion.button>
@@ -218,12 +212,12 @@ export function VoiceAssistantDemo() {
               transition={springSnappy}
               className={`rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
                 msg.role === "user"
-                  ? "ml-auto max-w-[82%] bg-amber-500/20 border border-amber-400/50 text-[#F5F2F3]"
-                  : "mr-auto max-w-[92%] bg-[#12100E] border border-amber-400/25 text-[#F5F2F3] space-y-1.5"
+                  ? "ml-auto max-w-[82%] bg-[#C51E3A] text-white"
+                  : "mr-auto max-w-[92%] bg-[#0D0D0D] border border-white/10 text-[#F5F2F3] space-y-1.5"
               }`}
             >
               {msg.role === "assistant" && (
-                <div className="flex items-center gap-1.5 font-mono text-[10px] text-amber-300">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#E34B5F]">
                   <Sparkles className="w-3 h-3" />
                   <span>UNFAKED ASSISTANT</span>
                 </div>
@@ -232,14 +226,14 @@ export function VoiceAssistantDemo() {
                 dir={msg.role === "assistant" ? "rtl" : "auto"}
                 className={
                   msg.role === "assistant"
-                    ? "font-urdu text-[13px] text-[#F5F2F3] leading-relaxed"
-                    : "text-xs text-[#F5F2F3]"
+                    ? "font-urdu text-[13px] text-[#E5C07B] leading-relaxed"
+                    : "text-xs text-white"
                 }
               >
                 {msg.textUr}
               </p>
               {msg.textEn && (
-                <p className="text-[11px] text-[#A49A9E] leading-relaxed pt-1 border-t border-white/5">
+                <p className="text-[11px] text-[#A49A9E] leading-relaxed pt-1 border-t border-white/10">
                   {msg.textEn}
                 </p>
               )}
@@ -252,12 +246,12 @@ export function VoiceAssistantDemo() {
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mr-auto inline-flex items-center gap-1.5 rounded-xl bg-[#12100E] border border-amber-400/25 px-3.5 py-2.5"
+            className="mr-auto inline-flex items-center gap-1.5 rounded-xl bg-[#0D0D0D] border border-white/10 px-3.5 py-2.5"
           >
             {[0, 1, 2].map((dot) => (
               <motion.span
                 key={dot}
-                className="w-1.5 h-1.5 rounded-full bg-amber-400"
+                className="w-1.5 h-1.5 rounded-full bg-[#E34B5F]"
                 animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }}
                 transition={{
                   duration: 0.65,
@@ -283,14 +277,14 @@ export function VoiceAssistantDemo() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type e.g. Deepfake kiya hai?"
-          className="flex-1 rounded-[10px] bg-[#0B0B0B] border border-amber-400/35 px-3.5 py-2 text-xs text-[#F5F2F3] placeholder:text-[#A49A9E]/70 focus:outline-none focus:border-amber-300"
+          className="flex-1 min-w-0 rounded-[10px] bg-[#0B0B0B] border border-[#800F25]/45 px-3 sm:px-3.5 py-2 text-xs text-[#F5F2F3] placeholder:text-[#A49A9E]/70 focus:outline-none focus:border-[#E34B5F]"
         />
         <motion.button
           type="submit"
           whileTap={buttonTap}
           transition={springSnappy}
           aria-label="Ask UnFaked Assistant"
-          className="w-9 h-9 rounded-[10px] bg-amber-500 hover:bg-amber-400 flex items-center justify-center text-[#050505] transition-colors shrink-0 cursor-pointer"
+          className="w-9 h-9 rounded-[10px] bg-[#C51E3A] hover:bg-[#E34B5F] flex items-center justify-center text-white transition-colors shrink-0 cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" />
         </motion.button>

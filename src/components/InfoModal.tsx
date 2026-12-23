@@ -29,7 +29,7 @@ export function InfoModal({ modal, onClose }: InfoModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -197,10 +197,10 @@ export function InfoModal({ modal, onClose }: InfoModalProps) {
                   Privacy Policy (Demonstration)
                 </h3>
                 <p className="text-sm text-[#A49A9E] leading-relaxed">
-                  In this web preview, any image or video selected in the
-                  Deepfake Detection Showcase remains strictly inside your
-                  browser session using local object URLs. No files are
-                  uploaded, stored, or transmitted to external servers.
+                  This web preview runs locally in your browser. Any quiz
+                  responses or assistant demo prompts are handled client-side
+                  and are not uploaded, stored, or transmitted to external
+                  servers.
                 </p>
                 <p className="text-sm text-[#A49A9E] leading-relaxed">
                   Production deployments of UnFaked are designed around minimal

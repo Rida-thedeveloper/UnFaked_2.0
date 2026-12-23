@@ -33,9 +33,9 @@ const iconMap = {
 
 const activityAccents = ["01", "02", "03", "04", "05"];
 const confetti: Array<[number, number, string]> = [
-  [8, -44, "#E34B5F"], [18, 42, "#F6C453"], [28, -65, "#3DD6C6"], [39, 58, "#F5F2F3"],
-  [49, -82, "#C51E3A"], [60, 50, "#3DD6C6"], [72, -54, "#F6C453"], [87, 38, "#E34B5F"],
-  [12, 72, "#F5F2F3"], [32, 34, "#E34B5F"], [68, 68, "#F5F2F3"], [91, -76, "#3DD6C6"],
+  [8, -44, "#E34B5F"], [18, 42, "#E5C07B"], [28, -65, "#C51E3A"], [39, 58, "#F5F2F3"],
+  [49, -82, "#C51E3A"], [60, 50, "#E5C07B"], [72, -54, "#E5C07B"], [87, 38, "#E34B5F"],
+  [12, 72, "#F5F2F3"], [32, 34, "#E34B5F"], [68, 68, "#F5F2F3"], [91, -76, "#E5C07B"],
 ];
 
 const interfaceText = {
@@ -104,7 +104,7 @@ export function QuizHub() {
   };
 
   return (
-    <main className="relative flex-1 overflow-hidden pb-24 pt-28 sm:pt-32">
+    <main className="relative flex-1 overflow-hidden pb-16 pt-24 sm:pb-24 sm:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[540px] bg-[radial-gradient(ellipse_at_top,rgba(128,15,37,0.27),transparent_68%)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <AnimatePresence mode="wait">
@@ -144,12 +144,12 @@ export function QuizHub() {
                 </div>
               </div>
 
-              <div className="mb-4 flex items-center justify-between gap-4">
+              <div className="mb-6 flex flex-col items-start gap-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E34B5F]">{t.choose}</p>
                   <h2 className="mt-2 font-display text-2xl font-bold text-[#F5F2F3] sm:text-3xl">Five ways to build a sharper eye.</h2>
                 </div>
-                <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-start sm:items-end gap-2">
                   <span className="hidden text-sm text-[#A49A9E] sm:inline">{t.subtitle}</span>
                   <div role="group" aria-label={t.language} className="inline-flex rounded-lg border border-[#800F25]/50 bg-[#050505] p-1">
                     {([["en", "English"], ["ur", "اردو"], ["roman", "Roman Urdu"]] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={language === key} onClick={() => setLanguage(key)} className={`rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${language === key ? "bg-[#C51E3A] text-white" : "text-[#A49A9E] hover:text-white"}`}>{label}</button>)}
@@ -168,9 +168,9 @@ export function QuizHub() {
                       whileTap={buttonTap}
                       transition={springSnappy}
                       onClick={() => startActivity(item)}
-                      className="animated-border-beam w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E34B5F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                      className="surface-card w-full rounded-[21px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E34B5F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                     >
-                      <div className="animated-border-beam-inner group relative h-full rounded-[21px] p-5 sm:p-6">
+                      <div className="group relative h-full rounded-[21px] p-5 sm:p-6">
                         <div className="mb-7 flex items-start justify-between">
                           <div className="grid h-12 w-12 place-items-center rounded-xl border border-[#E34B5F]/30 bg-[#310D18]/70 text-[#E34B5F] transition-transform duration-300 group-hover:scale-110">
                             <Icon className="h-5 w-5" />
@@ -190,7 +190,7 @@ export function QuizHub() {
                 })}
               </div>
 
-              <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-[#800F25]/35 bg-[#080808]/80 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="surface-card mt-10 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E34B5F]" />
                   <p className="max-w-3xl text-xs leading-relaxed text-[#A49A9E]">These activities are for awareness practice. Visual clues can be misleading, so verify the source and context. For a real incident, preserve original media and evidence before reporting.</p>
@@ -211,12 +211,12 @@ export function QuizHub() {
                 <div className="animated-border-beam-inner rounded-[21px] px-6 py-10 sm:px-12 sm:py-14">
                   {score === activity.questions.length ? (
                     <div className="relative mx-auto mb-5 h-32 w-64" aria-label="Celebration fireworks">
-                      <Sparkles aria-hidden="true" className="absolute left-4 top-2 h-7 w-7 text-[#F6C453]" />
-                      <Sparkles aria-hidden="true" className="absolute right-3 top-6 h-6 w-6 text-[#3DD6C6]" />
+                      <Sparkles aria-hidden="true" className="absolute left-4 top-2 h-7 w-7 text-[#E5C07B]" />
+                      <Sparkles aria-hidden="true" className="absolute right-3 top-6 h-6 w-6 text-[#E34B5F]" />
                       <span aria-hidden="true" className="absolute left-[18%] top-[30%] h-3 w-3 rounded-full bg-[#E34B5F] shadow-[0_0_18px_5px_rgba(227,75,95,0.65)]" />
-                      <span aria-hidden="true" className="absolute right-[16%] top-[28%] h-2.5 w-2.5 rounded-full bg-[#F6C453] shadow-[0_0_18px_5px_rgba(246,196,83,0.65)]" />
+                      <span aria-hidden="true" className="absolute right-[16%] top-[28%] h-2.5 w-2.5 rounded-full bg-[#E5C07B] shadow-[0_0_18px_5px_rgba(229,192,123,0.65)]" />
                       {confetti.map(([left, x, color], index) => <motion.span key={index} aria-hidden="true" className="absolute top-1/2 h-2.5 w-2.5 rounded-sm" style={{ left: `${left}%`, backgroundColor: color }} initial={{ opacity: 0, scale: 0.2 }} animate={{ opacity: [0, 1, 1, 0], scale: [0.3, 1.25, 0.8], x: [0, x, x * -0.65], y: [0, index % 2 ? -90 : -112, index % 2 ? -35 : -45], rotate: [0, 210, 390] }} transition={{ duration: 1.65, delay: (index % 4) * 0.09, repeat: 2, repeatDelay: 0.3 }} />)}
-                      <motion.div initial={{ y: 8, scale: 0.75 }} animate={{ y: [0, -8, 0], scale: 1 }} transition={{ duration: 0.65, repeat: 2 }} className="absolute inset-x-0 bottom-1 flex flex-col items-center text-[#F6C453]"><Bot className="h-16 w-16" /><span className="mt-1 text-xs font-bold">UnFaked Bot</span></motion.div>
+                      <motion.div initial={{ y: 8, scale: 0.75 }} animate={{ y: [0, -8, 0], scale: 1 }} transition={{ duration: 0.65, repeat: 2 }} className="absolute inset-x-0 bottom-1 flex flex-col items-center text-[#E5C07B]"><Bot className="h-16 w-16" /><span className="mt-1 text-xs font-bold">UnFaked Bot</span></motion.div>
                     </div>
                   ) : <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#C51E3A]/20 text-[#E34B5F]"><BadgeCheck className="h-8 w-8" /></div>}
                   <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#E34B5F]">{perfectScore ? (language === "ur" ? "مبارک ہو!" : language === "roman" ? "Mubarak ho!" : "Perfect score!") : t.complete}</p>
@@ -248,7 +248,7 @@ export function QuizHub() {
               <div className="surface-glass rounded-[22px] p-5 sm:p-8 lg:p-10">
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="grid h-11 w-11 place-items-center rounded-xl border border-[#E34B5F]/35 bg-[#310D18]/80 text-[#E34B5F]">{(() => { const Icon = iconMap[activity.icon]; return <Icon className="h-5 w-5" />; })()}</div>
+                    <div className="grid h-11 w-11 place-items-center rounded-xl border border-[#E34B5F]/35 bg-[#1A080D]/80 text-[#E34B5F]">{(() => { const Icon = iconMap[activity.icon]; return <Icon className="h-5 w-5" />; })()}</div>
                     <div><p className="font-mono text-[10px] uppercase tracking-widest text-[#E34B5F]">{activityTitle}</p><p className="mt-1 text-xs text-[#A49A9E]">{language === "ur" ? `سوال ${questionIndex + 1} از ${activity.questions.length}` : language === "roman" ? `Sawal ${questionIndex + 1} mein se ${activity.questions.length}` : `Question ${questionIndex + 1} of ${activity.questions.length}`}</p></div>
                   </div>
                   <div className="rounded-lg border border-[#800F25]/40 bg-[#050505]/70 px-3 py-2 font-mono text-xs text-[#A49A9E]">SCORE <span className="ml-1 text-[#F5F2F3]">{score}</span></div>
@@ -263,10 +263,10 @@ export function QuizHub() {
                     const orderNumber = order.indexOf(index);
                     const isPicked = selected === index;
                     const isCorrectChoice = index === question.correct;
-                    let stateClasses = "border-[#800F25]/45 bg-[#050505]/75 hover:border-[#E34B5F]/65 hover:bg-[#1A080D]/70";
-                    if (isSubmitted && !question.ordered && isCorrectChoice) stateClasses = "border-emerald-500/65 bg-emerald-950/30";
-                    else if (isSubmitted && !question.ordered && isPicked && !isCorrectChoice) stateClasses = "border-[#E34B5F]/70 bg-[#310D18]/70";
-                    else if (!isSubmitted && (isPicked || orderNumber >= 0)) stateClasses = "border-[#E34B5F] bg-[#310D18]/65 shadow-[0_0_22px_-12px_rgba(227,75,95,0.9)]";
+                    let stateClasses = "quiz-choice";
+                    if (isSubmitted && !question.ordered && isCorrectChoice) stateClasses = "quiz-choice-correct";
+                    else if (isSubmitted && !question.ordered && isPicked && !isCorrectChoice) stateClasses = "quiz-choice-wrong";
+                    else if (!isSubmitted && (isPicked || orderNumber >= 0)) stateClasses = "quiz-choice-selected";
                     return (
                       <motion.button
                         key={`${questionIndex}-${index}`}
@@ -278,16 +278,16 @@ export function QuizHub() {
                         className={`group relative overflow-hidden rounded-xl border p-4 ${language === "ur" ? "text-right" : "text-left"} text-sm text-[#F5F2F3] transition-colors disabled:cursor-default ${stateClasses}`}
                       >
                         {choice.image && <div className="relative mb-3 aspect-[16/9] overflow-hidden rounded-lg bg-[#1A080D]"><img src={choice.image} alt={`Deepfake comparison ${choice.crop === "left" ? "left" : "right"} half`} className={`absolute top-0 h-full max-w-none object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] ${choice.crop === "right" ? "left-[-100%] w-[200%]" : "left-0 w-[200%]"}`} /></div>}
-                        <span className="flex items-center gap-3"><span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border font-mono text-xs ${question.ordered && orderNumber >= 0 ? "border-amber-300 bg-amber-300 text-[#050505]" : "border-[#800F25]/60 bg-[#1A080D] text-[#E34B5F]"}`}>{question.ordered && orderNumber >= 0 ? orderNumber + 1 : String.fromCharCode(65 + index)}</span><span className="flex-1">{localizedQuestion?.choices[index] ?? choice.label}</span>{isSubmitted && !question.ordered && isCorrectChoice && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />}{isSubmitted && !question.ordered && isPicked && !isCorrectChoice && <XCircle className="h-5 w-5 shrink-0 text-[#E34B5F]" />}</span>
+                        <span className="flex items-center gap-3"><span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border font-mono text-xs ${question.ordered && orderNumber >= 0 ? "border-[#E5C07B] bg-[#E5C07B] text-[#050505]" : "border-[#800F25]/60 bg-[#1A080D] text-[#E34B5F]"}`}>{question.ordered && orderNumber >= 0 ? orderNumber + 1 : String.fromCharCode(65 + index)}</span><span className="flex-1">{localizedQuestion?.choices[index] ?? choice.label}</span>{isSubmitted && !question.ordered && isCorrectChoice && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />}{isSubmitted && !question.ordered && isPicked && !isCorrectChoice && <XCircle className="h-5 w-5 shrink-0 text-[#E34B5F]" />}</span>
                       </motion.button>
                     );
                   })}
                 </div>
 
                 {isSubmitted && (
-                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={springSnappy} className={`mt-5 rounded-xl border p-4 ${answers[answers.length - 1] ? "border-emerald-500/35 bg-emerald-950/25" : "border-[#E34B5F]/45 bg-[#310D18]/55"}`}>
+                  <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={springSnappy} className={`mt-5 rounded-xl border p-4 ${answers[answers.length - 1] ? "quiz-feedback-correct" : "quiz-feedback-wrong"}`}>
                     <p className="flex items-center gap-2 text-sm font-bold text-[#F5F2F3]">{answers[answers.length - 1] ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : <XCircle className="h-4 w-4 text-[#E34B5F]" />}{answers[answers.length - 1] ? t.correctFeedback : t.wrongFeedback}</p>
-                    <p dir={language === "ur" ? "rtl" : "ltr"} className={`mt-2 text-sm leading-relaxed text-[#D1C9CC] ${language === "ur" ? "text-right" : "text-left"}`}>{localizedQuestion?.reason}</p>
+                    <p dir={language === "ur" ? "rtl" : "ltr"} className={`mt-2 text-sm leading-relaxed text-[#F5F2F3]/85 ${language === "ur" ? "text-right" : "text-left"}`}>{localizedQuestion?.reason}</p>
                     {question.ordered && <p dir={language === "ur" ? "rtl" : "ltr"} className={`mt-2 text-xs text-[#A49A9E] ${language === "ur" ? "text-right" : "text-left"}`}>{order.map((item) => localizedQuestion?.choices[item]).join(" → ")}</p>}
                   </motion.div>
                 )}

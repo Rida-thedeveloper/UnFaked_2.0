@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UNFAKED — 42x60 Exhibition Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    @page {
+      size: 42in 60in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 42in;
+      height: 60in;
+      background-color: #050505;
+      color: #F5F2F3;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .poster {
+      position: relative;
+      width: 42in;
+      height: 60in;
+      padding: 2.2in 2.4in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 18%, rgba(128, 15, 37, 0.28) 0%, rgba(26, 8, 13, 0.14) 48%, transparent 78%),
+        radial-gradient(circle at 82% 78%, rgba(49, 13, 24, 0.38) 0%, transparent 52%),
+        #050505;
+    }
+
+    /* Fine 0.5in Forensic Coordinate Grid */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(227, 75, 95, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(227, 75, 95, 0.055) 1px, transparent 1px);
+      background-size: 0.65in 0.65in;
+      pointer-events: none;
+    }
+
+    /* Outer Registration Frame */
+    .outer-frame {
+      position: absolute;
+      inset: 1.15in;
+      border: 1.5px solid rgba(128, 15, 37, 0.42);
+      pointer-events: none;
+    }
+
+    .corner-mark {
+      position: absolute;
+      width: 0.55in;
+      height: 0.55in;
+      border-color: #E34B5F;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .cm-tl { top: 1.15in; left: 1.15in; border-width: 4px 0 0 4px; }
+    .cm-tr { top: 1.15in; right: 1.15in; border-width: 4px 4px 0 0; }
+    .cm-bl { bottom: 1.15in; left: 1.15in; border-width: 0 0 4px 4px; }
+    .cm-br { bottom: 1.15in; right: 1.15in; border-width: 0 4px 4px 0; }
+
+    .font-display { font-family: "Space Grotesk", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; }
+    .font-urdu { font-family: "Noto Naskh Arabic", serif; line-height: 1.75; }
+
+    /* TOP HEADER */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85in;
+      border-bottom: 1.5px solid rgba(128, 15, 37, 0.38);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.16in;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.32in;
+    }
+
+    .brand-wordmark {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline-row {
+      display: flex;
+      align-items: center;
+      gap: 0.22in;
+      width: 100%;
+    }
+
+    .tagline-rule {
+      height: 2px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #800F25);
+    }
+    .tagline-rule.right {
+      background: linear-gradient(270deg, transparent, #800F25);
+    }
+
+    .brand-urdu {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: #E5C07B;
+      white-space: nowrap;
+    }
+
+    .meta-cluster {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14in;
+    }
+
+    .meta-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 24px;
+      letter-spacing: 0.2em;
+      color: #E34B5F;
+      text-transform: uppercase;
+    }
+
+    .meta-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.12em;
+      color: #A49A9E;
+    }
+
+    /* HERO TYPOGRAPHY */
+    .hero-block {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0.7in 0 0.5in;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.38in;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2in;
+      padding: 0.16in 0.44in;
+      border-radius: 999px;
+      border: 1.5px solid rgba(197, 30, 58, 0.55);
+      background: rgba(26, 8, 13, 0.78);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 23px;
+      letter-spacing: 0.18em;
+      color: #E34B5F;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #E34B5F;
+    }
+
+    .hero-h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 158px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.96;
+      color: #F5F2F3;
+      max-width: 34in;
+    }
+
+    .hero-urdu {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 74px;
+      font-weight: 700;
+      color: #E5C07B;
+      line-height: 1.5;
+    }
+
+    .hero-sub {
+      font-size: 36px;
+      line-height: 1.48;
+      color: #A49A9E;
+      max-width: 29in;
+    }
+
+    /* CENTERPIECE VISUAL INSTRUMENT */
+    .centerpiece {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 0.85in;
+      align-items: stretch;
+      padding: 0.3in 0;
+    }
+
+    .panel {
+      position: relative;
+      border-radius: 36px;
+      background: linear-gradient(165deg, rgba(26, 8, 13, 0.56) 0%, rgba(8, 8, 8, 0.96) 70%);
+      border: 1.5px solid rgba(128, 15, 37, 0.45);
+      padding: 0.65in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 36px 90px -30px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(245, 242, 243, 0.06);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.28in;
+      border-bottom: 1px solid rgba(128, 15, 37, 0.32);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.14em;
+      color: #E34B5F;
+    }
+
+    .panel-header span.muted {
+      color: #A49A9E;
+    }
+
+    .diagram-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35in 0;
+    }
+
+    .specimen-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38in;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .specimen-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(227, 75, 95, 0.42);
+      background: #050505;
+      aspect-ratio: 16 / 10;
+    }
+
+    .specimen-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .specimen-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #E34B5F;
+      box-shadow: 0 0 24px rgba(227, 75, 95, 0.85);
+    }
+
+    .badge-left, .badge-right {
+      position: absolute;
+      top: 24px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .badge-left {
+      left: 24px;
+      background: #C51E3A;
+      color: #FFFFFF;
+    }
+    .badge-right {
+      right: 24px;
+      background: rgba(5, 5, 5, 0.86);
+      border: 1.5px solid rgba(229, 192, 123, 0.65);
+      color: #E5C07B;
+    }
+
+    .specimen-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14in;
+    }
+
+    .specimen-caption .ur {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 32px;
+      color: #E5C07B;
+      text-align: right;
+    }
+
+    .specimen-caption .en {
+      font-size: 26px;
+      line-height: 1.48;
+      color: #A49A9E;
+    }
+
+    /* 4 CORE PILLARS GRID */
+    .pillars-section {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45in;
+    }
+
+    .pillars-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5in;
+    }
+
+    .pillars-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #F5F2F3;
+    }
+
+    .pillars-title-ur {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 40px;
+      color: #E5C07B;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.48in;
+    }
+
+    .pillar-card {
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(26, 8, 13, 0.48) 0%, rgba(8, 8, 8, 0.94) 75%);
+      border: 1.5px solid rgba(128, 15, 37, 0.36);
+      padding: 0.52in 0.58in;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2in;
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: rgba(197, 30, 58, 0.18);
+      border: 1px solid rgba(227, 75, 95, 0.55);
+      color: #E34B5F;
+    }
+
+    .pillar-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      color: #A49A9E;
+    }
+
+    .pillar-heading {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #F5F2F3;
+      line-height: 1.15;
+    }
+
+    .pillar-urdu {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 32px;
+      color: #E5C07B;
+      text-align: right;
+    }
+
+    .pillar-desc {
+      font-size: 26px;
+      line-height: 1.48;
+      color: #A49A9E;
+    }
+
+    /* LANGUAGES & PECA BAR */
+    .strip-bar {
+      position: relative;
+      z-index: 2;
+      border-radius: 28px;
+      border: 1.5px solid rgba(227, 75, 95, 0.45);
+      background: linear-gradient(90deg, rgba(49, 13, 24, 0.45) 0%, rgba(12, 6, 8, 0.95) 50%, rgba(49, 13, 24, 0.45) 100%);
+      padding: 0.48in 0.65in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6in;
+    }
+
+    .lang-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18in;
+    }
+
+    .strip-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.18em;
+      color: #E34B5F;
+      text-transform: uppercase;
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.18in;
+    }
+
+    .lang-pill {
+      padding: 10px 24px;
+      border-radius: 12px;
+      background: rgba(26, 8, 13, 0.85);
+      border: 1px solid rgba(128, 15, 37, 0.55);
+      font-size: 25px;
+      font-weight: 600;
+      color: #F5F2F3;
+    }
+
+    .helpline-box {
+      text-align: right;
+      border-left: 1.5px solid rgba(128, 15, 37, 0.45);
+      padding-left: 0.6in;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1in;
+      flex-shrink: 0;
+    }
+
+    .helpline-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      color: #E34B5F;
+      line-height: 1;
+    }
+
+    .helpline-ur {
+      font-family: "Noto Naskh Arabic", serif;
+      font-size: 27px;
+      color: #E5C07B;
+    }
+
+    /* FOOTER */
+    .bottom-bar {
+      position: relative;
+      z-index: 2;
+      padding-top: 0.48in;
+      border-top: 1.5px solid rgba(128, 15, 37, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      color: #A49A9E;
+      letter-spacing: 0.08em;
+    }
+
+    .bottom-bar strong {
+      color: #F5F2F3;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="grid-overlay"></div>
+    <div class="outer-frame"></div>
+    <div class="corner-mark cm-tl"></div>
+    <div class="corner-mark cm-tr"></div>
+    <div class="corner-mark cm-bl"></div>
+    <div class="corner-mark cm-br"></div>
+
+    <!-- TOP BRAND HEADER -->
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <div class="brand-row">
+          <svg width="96" height="96" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3H4.5C3.67157 3 3 3.67157 3 4.5V9M27 3H31.5C32.3284 3 33 3.67157 33 4.5V9M9 33H4.5C3.67157 33 3 32.3284 3 31.5V27M27 33H31.5C32.3284 33 33 32.3284 33 31.5V27" stroke="#800F25" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18 7L28 13.5V22.5L18 29L8 22.5V13.5L18 7Z" stroke="#F5F2F3" stroke-width="1.6" stroke-linejoin="round" stroke-opacity="0.92"/>
+            <path d="M18 7L28 13.5L18 18L8 13.5L18 7Z" fill="#800F25" fill-opacity="0.45"/>
+            <line x1="6" y1="18" x2="30" y2="18" stroke="#E34B5F" stroke-width="1.85" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="2.6" fill="#C51E3A"/>
+            <circle cx="18" cy="18" r="1" fill="#F5F2F3"/>
+          </svg>
+          <div class="brand-wordmark">
+            <span style="color:#F5F2F3;">UN</span><span style="color:#C51E3A;">FAKED</span><span style="color:#E34B5F;">.</span>
+          </div>
+        </div>
+        <div class="brand-tagline-row">
+          <span class="tagline-rule"></span>
+          <span dir="rtl" class="brand-urdu">حقیقت کو پہچانو، فریب سے بچو۔</span>
+          <span class="tagline-rule right"></span>
+        </div>
+      </div>
+
+      <div class="meta-cluster">
+        <div class="meta-tag">AI CYBERSECURITY &amp; DIGITAL AWARENESS</div>
+        <div class="meta-sub">PAKISTAN · IMAGES &amp; VIDEOS · PECA 2016</div>
+      </div>
+    </header>
+
+    <!-- HERO STATEMENT -->
+    <section class="hero-block">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>SEE BEYOND THE FAKE · DISCOVER THE TRUTH</span>
+      </div>
+      <h1 class="hero-h1">NOT EVERYTHING YOU SEE IS REAL.</h1>
+      <p dir="rtl" class="hero-urdu">جو کچھ آپ دیکھتے ہیں، وہ سب سچ نہیں ہوتا۔</p>
+      <p class="hero-sub">
+        Awareness-first deepfake literacy, multilingual education, and visual verification guidance built for everyday citizens, families, and journalists across Pakistan.
+      </p>
+    </section>
+
+    <!-- CENTERPIECE: FORENSIC PRISM DIAGRAM + SPECIMEN PLATE -->
+    <section class="centerpiece">
+      <!-- Left: Bespoke Forensic Calibration Instrument -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>OPTICAL VERIFICATION MATRIX</span>
+          <span class="muted">SCAN PLANE · 42×60</span>
+        </div>
+        <div class="diagram-wrap">
+          <svg width="100%" height="100%" viewBox="0 0 820 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Concentric Calibration Circles -->
+            <circle cx="410" cy="280" r="240" stroke="#800F25" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <circle cx="410" cy="280" r="185" stroke="#C51E3A" stroke-opacity="0.45" stroke-width="1.5"/>
+            <circle cx="410" cy="280" r="120" stroke="#E5C07B" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 6"/>
+
+            <!-- Axis Crosshairs -->
+            <line x1="80" y1="280" x2="740" y2="280" stroke="#800F25" stroke-opacity="0.45" stroke-width="1.2"/>
+            <line x1="410" y1="20" x2="410" y2="540" stroke="#800F25" stroke-opacity="0.45" stroke-width="1.2"/>
+
+            <!-- Bezier Telemetry Waves -->
+            <path d="M50,245 C170,155 290,335 410,245 C530,155 650,335 770,245" stroke="#E34B5F" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+            <path d="M50,315 C170,405 290,225 410,315 C530,405 650,225 770,315" stroke="#E5C07B" stroke-opacity="0.22" stroke-width="1.6" fill="none"/>
+
+            <!-- Geometric Biometric / Prism Silhouette -->
+            <polygon points="410,98 552,182 552,378 410,462 268,378 268,182" fill="#1A080D" fill-opacity="0.72" stroke="#F5F2F3" stroke-opacity="0.82" stroke-width="2.2"/>
+            <polygon points="410,98 552,182 410,280 268,182" fill="#800F25" fill-opacity="0.36"/>
+            <polygon points="410,145 504,202 504,358 410,415 316,358 316,202" stroke="#E34B5F" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+
+            <!-- Facial Landmark Mesh Nodes -->
+            <circle cx="368" cy="242" r="5" fill="#E5C07B"/>
+            <circle cx="452" cy="242" r="5" fill="#E5C07B"/>
+            <line x1="368" y1="242" x2="452" y2="242" stroke="#E5C07B" stroke-opacity="0.5" stroke-width="1.2"/>
+            <circle cx="410" cy="280" r="8" fill="#C51E3A"/>
+            <circle cx="410" cy="280" r="3" fill="#F5F2F3"/>
+            <circle cx="378" cy="336" r="4" fill="#E34B5F"/>
+            <circle cx="442" cy="336" r="4" fill="#E34B5F"/>
+            <line x1="378" y1="336" x2="442" y2="336" stroke="#E34B5F" stroke-opacity="0.55" stroke-width="1.2"/>
+
+            <!-- Bisecting Crimson Scan Plane -->
+            <line x1="120" y1="280" x2="700" y2="280" stroke="#E34B5F" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Corner Registration Brackets -->
+            <path d="M130,85 L100,85 L100,115 M690,85 L720,85 L720,115 M130,475 L100,475 L100,445 M690,475 L720,475 L720,445" stroke="#E34B5F" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Clinical Labels -->
+            <text x="118" y="72" fill="#A49A9E" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="2">FRAME INTEGRITY</text>
+            <text x="536" y="72" fill="#E34B5F" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="2">BLENDING · LIGHTING</text>
+            <text x="118" y="502" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="2">EXIF &amp; TEMPORAL CUES</text>
+            <text x="526" y="502" fill="#A49A9E" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="2">VISUAL VERIFICATION</text>
+          </svg>
+        </div>
+        <div class="panel-header" style="border-top: 1px solid rgba(128,15,37,0.32); border-bottom: none; padding-top: 0.28in; padding-bottom: 0;">
+          <span class="muted">IMAGE &amp; VIDEO FOCUS</span>
+          <span>AWARENESS FIRST</span>
+        </div>
+      </div>
+
+      <!-- Right: Specimen Comparison Plate -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>SPECIMEN 01 · SPOT THE DEEPFAKE</span>
+          <span class="muted">VISUAL CUES</span>
+        </div>
+        <div class="specimen-wrap" style="padding-top: 0.35in;">
+          <div class="specimen-frame">
+            <img src="../public/images/quiz-deepfake-compare.jpg" alt="Real vs AI Deepfake comparison" />
+            <div class="specimen-divider"></div>
+            <div class="badge-left">AI / DEEPFAKE</div>
+            <div class="badge-right">AUTHENTIC</div>
+          </div>
+          <div class="specimen-caption">
+            <p dir="rtl" class="ur">چہرے اور گردن کے رنگ میں فرق اور کناروں کی دھندلاہٹ جعلی ویڈیو کی واضح نشانی ہے۔</p>
+            <p class="en">
+              Notice the skin-tone mismatch, blurred jawline blending, and unnatural collar transitions on the left frame compared to the authentic source on the right.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR PLATFORM PILLARS -->
+    <section class="pillars-section">
+      <div class="pillars-header">
+        <h2 class="pillars-title">One Platform. Awareness First.</h2>
+        <p dir="rtl" class="pillars-title-ur">بنیادی مقصد آگاہی — ہر مرحلے پر تحفظ</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">01 · CORE AWARENESS</span>
+            <span class="pillar-tag">2-MIN LESSONS</span>
+          </div>
+          <h3 class="pillar-heading">AI Avatar Awareness Videos</h3>
+          <p dir="rtl" class="pillar-urdu">پاکستانی اے آئی اوتار پریزنٹرز کے ذریعے آگاہی</p>
+          <p class="pillar-desc">
+            Culturally grounded Pakistani presenters teach citizens how to spot manipulated photos and edited videos with synchronized regional subtitles.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">02 · LEARNING LAB</span>
+            <span class="pillar-tag">5 QUIZ MODES</span>
+          </div>
+          <h3 class="pillar-heading">Interactive Scam-Spotting Quizzes</h3>
+          <p dir="rtl" class="pillar-urdu">انٹرایکٹو کوئز کے ذریعے جعلی میڈیا پہچاننے کی مشق</p>
+          <p class="pillar-desc">
+            Hands-on practice against real Pakistani scenarios—from fake Easypaisa receipts to deepfake clips—with instant Urdu &amp; English explanations.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">03 · CHAT GUIDANCE</span>
+            <span class="pillar-tag">WHATSAPP &amp; WEB</span>
+          </div>
+          <h3 class="pillar-heading">UnFaked &amp; WhatsApp Assistant</h3>
+          <p dir="rtl" class="pillar-urdu">اردو اور انگریزی میں فوری ڈیجیٹل سیفٹی رہنمائی</p>
+          <p class="pillar-desc">
+            Ask questions about suspicious forwarded images or video clips and receive calm, step-by-step verification checklists in everyday language.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">04 · DETECT &amp; ACT</span>
+            <span class="pillar-tag">PECA 2016 · PDF</span>
+          </div>
+          <h3 class="pillar-heading">Media Verification &amp; Cyber Laws</h3>
+          <p dir="rtl" class="pillar-urdu">تصویر اور ویڈیو کی جانچ، پی ڈی ایف رپورٹ اور قانونی تحفظ</p>
+          <p class="pillar-desc">
+            Explainable image/video artifact checks paired with PECA 2016 legal guidance (Sections 14, 16, 20, 21, 24) and PDF evidence summaries.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 LANGUAGES & NCCIA HELPLINE BAR -->
+    <section class="strip-bar">
+      <div class="lang-group">
+        <div class="strip-label">6 TARGET LANGUAGES · کثیر لسانی آگاہی</div>
+        <div class="lang-pills">
+          <span class="lang-pill">English</span>
+          <span class="lang-pill">Urdu · اردو</span>
+          <span class="lang-pill">Sindhi · سنڌي</span>
+          <span class="lang-pill">Punjabi · پنجابی</span>
+          <span class="lang-pill">Pashto · پښتو</span>
+          <span class="lang-pill">Balochi · بلوچی</span>
+        </div>
+      </div>
+
+      <div class="helpline-box">
+        <div class="strip-label">FIA / NCCIA HELPLINE</div>
+        <div class="helpline-num">1991</div>
+        <div dir="rtl" class="helpline-ur">سائبر کرائم رپورٹنگ ہیلپ لائن</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bottom-bar">
+      <div><strong>UNFAKED.</strong> · AI Cybersecurity &amp; Digital Awareness Platform for Pakistan</div>
+      <div>42 IN × 60 IN EXHIBITION EDITION · DARK &amp; LIGHT READY</div>
+    </footer>
+  </main>
+</body>
+</html>
