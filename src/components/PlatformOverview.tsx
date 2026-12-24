@@ -15,6 +15,7 @@ import {
   Subtitles,
 } from "lucide-react";
 import { translations, type SiteLanguage } from "@/lib/translations";
+import { quizActivities } from "@/lib/quiz-data";
 import { springSnappy, buttonTap } from "@/lib/motion";
 import { VoiceAssistantDemo } from "./VoiceAssistantDemo";
 
@@ -50,13 +51,33 @@ const spotQuizRound = {
     "Image A (Left) is the AI deepfake frame—notice the skin-tone mismatch between face and neck, blurred facial edges, and unnatural collar blending compared to the real frame on the right.",
 };
 
+const spotQuizRounds = [
+  spotQuizRound,
+  ...quizActivities.find((activity) => activity.id === "spot-fake")!.questions.slice(1).map((question, index) => ({
+    id: `round-${index + 2}`,
+    questionUr: question.ur.prompt,
+    questionEn: question.prompt,
+    options: question.choices.map((choice, optionIndex) => ({
+      id: optionIndex === 0 ? "A" : "B",
+      labelUr: question.ur.choices[optionIndex],
+      labelEn: choice.label,
+      src: choice.image!,
+      crop: choice.crop,
+      isDeepfake: optionIndex === question.correct,
+    })),
+    explanationUr: question.ur.reason,
+    explanationEn: question.reason,
+  })),
+];
+
 export function PlatformOverview({ language }: PlatformOverviewProps) {
   const t = translations[language];
   const isUr = language === "ur";
   const isMix = language === "ur-en";
   const [pickedOption, setPickedOption] = useState<string | null>(null);
+  const [roundIndex, setRoundIndex] = useState(0);
 
-  const activeQuiz = spotQuizRound;
+  const activeQuiz = spotQuizRounds[roundIndex];
   const pickedItem = activeQuiz.options.find((o) => o.id === pickedOption);
 
   const scrollTo = (id: string) => {
@@ -297,10 +318,9 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                           <img
                             src={opt.src}
                             alt={opt.labelEn}
-                            className={`h-full w-[202%] max-w-none object-cover object-top transition-transform duration-300 ${
-                              opt.crop === "right"
-                                ? "-translate-x-1/2"
-                                : "translate-x-0"
+                            className={`h-full transition-transform duration-300 ${opt.crop
+                              ? `w-[202%] max-w-none object-cover object-top ${opt.crop === "right" ? "-translate-x-1/2" : "translate-x-0"}`
+                              : "w-full object-contain"
                             }`}
                           />
                           {showState && (
@@ -367,6 +387,15 @@ export function PlatformOverview({ language }: PlatformOverviewProps) {
                     Tap Image A or B above to detect which is fake
                   </div>
                 )}
+                <div className="flex items-center justify-between gap-2 border-t border-[#800F25]/25 pt-3">
+                  <button type="button" disabled={roundIndex === 0} onClick={() => { setRoundIndex(roundIndex - 1); setPickedOption(null); }} className="text-xs font-semibold text-[#E34B5F] disabled:opacity-35">
+                    {isUr ? "پچھلا سوال" : "Previous"}
+                  </button>
+                  <span className="font-mono text-[11px] text-[#A49A9E]">{roundIndex + 1} / {spotQuizRounds.length}</span>
+                  <button type="button" disabled={roundIndex === spotQuizRounds.length - 1} onClick={() => { setRoundIndex(roundIndex + 1); setPickedOption(null); }} className="text-xs font-semibold text-[#E34B5F] disabled:opacity-35">
+                    {isUr ? "اگلا سوال" : "Next question"}
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>

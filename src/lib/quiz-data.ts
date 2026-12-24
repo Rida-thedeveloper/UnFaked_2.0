@@ -39,9 +39,47 @@ export const quizActivities: QuizActivity[] = [
   },
   {
     id: "spot-fake", title: "Spot the Fake", urduTitle: "جعلی پہچانیں", romanTitle: "Jaali pehchanein",
-    detail: "Compare both sides of one published deepfake example and choose the manipulated frame.", detailUr: "ایک شائع شدہ ڈیپ فیک مثال کے دونوں رخ دیکھ کر تبدیل شدہ فریم چنیں۔", detailRoman: "Deepfake ki aik published misaal ke dono rukh dekh kar badla hua frame chunein.", icon: "scan",
+    detail: "Compare three image pairs and choose the AI-manipulated image in each.", detailUr: "تصویروں کے تین جوڑوں میں اے آئی سے تبدیل شدہ تصویر چنیں۔", detailRoman: "Tasveeron ke teen joron mein AI se badli hui tasveer chunein.", icon: "scan",
     questions: [
       { prompt: "Which side of this comparison is the AI-manipulated deepfake?", choices: [{ label: "Choice 1 · Left", image: pair, crop: "left" }, { label: "Choice 2 · Right", image: pair, crop: "right" }], correct: 0, reason: "The left frame is the deepfake example: notice the face-to-neck skin-tone mismatch and softer face edges. Visual clues can be misleading, so verify the original source too.", ur: { prompt: "اس موازنے میں کون سا رخ اے آئی سے تبدیل شدہ ڈیپ فیک ہے؟", choices: ["انتخاب 1 · بائیں", "انتخاب 2 · دائیں"], reason: "بائیں فریم ڈیپ فیک مثال ہے۔ چہرے اور گردن کے رنگ کا فرق اور کناروں کی دھندلاہٹ دیکھیں۔ بصری اشارے غلط بھی ہوسکتے ہیں، اس لیے اصل ذریعہ بھی چیک کریں۔" }, roman: { prompt: "Is comparison mein kaunsi side AI se badli hui deepfake hai?", choices: ["Choice 1 · Baayein", "Choice 2 · Daayein"], reason: "Baaya frame deepfake example hai. Chehray aur gardan ke rang ka farq aur soft edges dekhein. Visual clues ghalat bhi ho sakte hain, is liye original source bhi check karein." } },
+      {
+        prompt: "Which portrait is AI-generated?",
+        choices: [
+          { label: "Image A · Left", image: "/images/spot-portrait-real.png" },
+          { label: "Image B · Right", image: "/images/spot-portrait-ai.png" },
+        ],
+        correct: 1,
+        reason: "Image B on the right is the AI image. Compare the facial expression, hand and arm positions, and folds in the scarf with the real portrait on the left. Visual differences alone cannot prove authenticity.",
+        ur: {
+          prompt: "کون سی تصویر اے آئی سے بنائی گئی ہے؟",
+          choices: ["تصویر A · بائیں", "تصویر B · دائیں"],
+          reason: "دائیں طرف تصویر B اے آئی سے بنی ہے۔ بائیں اصل تصویر کے مقابلے میں چہرے کے تاثرات، ہاتھوں اور بازوؤں کی پوزیشن اور اسکارف کی تہیں دیکھیں۔ صرف بصری فرق سے اصلیت ثابت نہیں ہوتی۔",
+        },
+        roman: {
+          prompt: "Kaunsi tasveer AI se bani hai?",
+          choices: ["Tasveer A · Baayein", "Tasveer B · Daayein"],
+          reason: "Daayein taraf Image B AI se bani hai. Baayein asli tasveer se chehray ke taassurat, haathon aur bazuon ki position aur scarf ki tehon ka muqabla karein. Sirf visual farq se asli honay ka saboot nahi milta.",
+        },
+      },
+      {
+        prompt: "Which image of the cat and dog is AI-generated?",
+        choices: [
+          { label: "Image A · Left", image: "/images/spot-animals-real.png" },
+          { label: "Image B · Right", image: "/images/spot-animals-ai.png" },
+        ],
+        correct: 1,
+        reason: "Image B on the right is the AI image. Compare the animals’ head positions, fur, and paws with the real image on the left. Visual clues alone cannot establish authenticity.",
+        ur: {
+          prompt: "بلی اور کتے کی کون سی تصویر اے آئی سے بنائی گئی ہے؟",
+          choices: ["تصویر A · بائیں", "تصویر B · دائیں"],
+          reason: "دائیں طرف تصویر B اے آئی سے بنی ہے۔ بائیں اصل تصویر کے مقابلے میں جانوروں کے سروں کی پوزیشن، بالوں اور پنجوں کو دیکھیں۔ صرف بصری اشارے اصلیت ثابت نہیں کرتے۔",
+        },
+        roman: {
+          prompt: "Billi aur kutte ki kaunsi tasveer AI se bani hai?",
+          choices: ["Tasveer A · Baayein", "Tasveer B · Daayein"],
+          reason: "Daayein taraf Image B AI se bani hai. Baayein asli tasveer se janwaron ke sar ki position, baalon aur panjon ka muqabla karein. Sirf visual clues se asli honay ka saboot nahi milta.",
+        },
+      },
     ],
   },
   {
